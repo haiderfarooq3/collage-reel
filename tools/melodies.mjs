@@ -26,6 +26,16 @@ export const TUNES = {
             F#4/0.5 G#4/0.5 A#4/0.5 B4/0.5 | C#5/0.5 A#4/0.5 C#5/1 | D5/0.5 A#4/0.5 D5/1 | C#5/2`,
     pulse: [47, 54],
   },
+  // a waltz: one chord per bar; the accompaniment (bass on one, chords on two and three, little bells on the long notes) is our own
+  'over-the-waves': {
+    title: 'Over the Waves (Sobre las olas), first two strains', by: 'Juventino Rosas (1868-1894), published 1888', bpm: 172, key: 'G', root: 43, bar: 3, instrument: 'organ',
+    notes: `B3/3 | A#3/1 B3/1 D4/1 | G4/4 F#4/1 G4/1 | A4/1 G4/1 F#4/1 | G4/1 B3/1 D4/1 | F#4/6 | C4/3 | B3/1 C4/1 D4/1 | F#4/4 F4/1 F#4/1 | G4/1 F#4/1 F4/1 | F#4/1 C4/1 F#4/1 | B3/6 |
+            B3/3 | A#3/1 B3/1 D4/1 | G4/4 F#4/1 G4/1 | A4/1 G4/1 F#4/1 | G4/1 B3/1 D4/1 | E4/6 | E4/3 | A4/1 C5/1 E5/1 | D5/4 C5/1 B4/1 | A4/1 G4/1 F#4/1 | E4/1 F#4/1 A4/1 | G4/6 |
+            B4/1 A#4/1 B4/1 | G5/1 F#5/1 E5/1 | G5/4 F#5/1 E5/1 | B4/1 A#4/1 B4/1 | E5/1 D5/1 C5/1 | F#4/6 | F#4/1 F4/1 F#4/1 | E5/1 D5/1 C5/1 | E5/4 D5/1 C5/1 | F#4/1 F4/1 F#4/1 | C5/1 B4/1 A#4/1 | B4/6 |
+            B4/1 A#4/1 B4/1 | G5/1 F#5/1 E5/1 | G5/4 F#5/1 E5/1 | B4/1 A#4/1 B4/1 | E5/1 D5/1 C5/1 | E4/6 | E4/1 D#4/1 E4/1 | A4/1 C5/1 E5/1 | D5/3 | D5/1 C5/1 B4/1 | A4/1 G4/1 F#4/1 | E4/1 F#4/1 A4/1 | G4/6`,
+    chords: `G G G G G G D D | D D D D D D G G | G G G G G G7 C C | Am Am G Em A7 D7 G G |
+             G G G G G G D D | D D D D D D G G | G G G G G G7 C C | Am Am G Em A7 D7 G G`,
+  },
   // both hands as printed: notes that sound together are joined with +. 'last' takes the place of the last bar at the very end
   'cascades': {
     title: 'The Cascades (first strain)', by: 'Scott Joplin (1868-1917), published 1904', bpm: 85, key: 'C', root: 48,

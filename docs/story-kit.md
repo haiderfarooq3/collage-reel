@@ -83,18 +83,70 @@ Places inside a photo are fractions from its top left corner, so they stay right
 | `s.toss(piece, 'word', [x, y], o)` | something flies through the air |
 | `s.confetti('word', [x, y, width], o)` | paper in the air |
 
+## Water
+
+Everything wet is torn paper too, and it moves by itself.
+
+| | |
+|---|---|
+| `s.sea([x, y, width], o)` | rows of waves, one in front of the other, `y` is the farthest one. `rows`, `gap` between them, `tones` from 0 (deep) to 5 (foam) for each row, `amp` and `wave` for the crests, `flow` in units a second, `in` lets them rise |
+| `s.falls([x, y, width], { h, speed })` | a waterfall that starts at `y` and is `h` deep. `in: 'word'` lets it pour down |
+| `s.foam([x, y, width], { n, size, hop })` | white paper that boils, for the edge and the foot of a waterfall |
+| `s.spray('word', [x, y, width], { n, power })` | shreds fly up from that spot. `burst: true` throws them everywhere, at the lens too |
+| `s.burst('word', { power })` | a sheet of water as big as the frame cracks and flies at the lens |
+| `s.freeze('word')` | from here on all the water of this scene stands still |
+
+With `clock: 'loop'` in the scene options the water stands at the end of the film where it stood at the start.
+
+## Things that turn
+
+`s.round('skin', [x, y, height, turn], o)` is a barrel, a can or a drum that really turns. The skin is a picture that goes once
+around it, and its middle faces the front. The outline is in `shapes` in piece.json. Without one it is a wooden barrel.
+
+| | |
+|---|---|
+| `.turn('word', 90, 0.6)` | spins it by that many degrees |
+| `.pitch('word', 26, 0.4)` | tips its lid towards the camera |
+| `.roll('word', [dx, dy], 1.1)` | rolls it along the wall. It turns exactly as far as it travels |
+
+Every piece can take a longer way, with stations:
+
+```js
+barrel.path([['start', { x: 3, y: 2, s: 0.4 }], ['brink', { x: 0, y: 1, s: 1, rot: -12 }, 'out'], ['fell', { y: -8 }, 'in']]);
+```
+
+A station is a moment and what is true there. `x` `y` `z` are places, `rot` and `h` (height above the wall) are added, `s` is the
+size. What a station leaves out stays as it was. The last word says how the piece gets there: `smooth` `in` `out` `inout` `line`.
+
+## Blackboard, blueprint, postcards, your own drawings
+
+| | |
+|---|---|
+| `s.slate(place, { h, frame })` | a blackboard. `frame` is the width of the wood around it |
+| `s.chalk('63', place, { in, over })` | chalk that writes itself. With `on: slate` it hangs on the board |
+| `s.erase(chalk, 'word')` | an eraser rubs it out again |
+| `s.blueprint(place, { h }, draw)` | blue paper with a grid, and your drawing on it |
+| `s.postcard({ photo, greet }, place, o)` | a postcard. `tall: true`, `back: true` for the side with the address. `.flip('word')` turns it over |
+| `s.postmark({ top, mid, low }, place, { in })` | a postmark |
+| `s.scissors(['blade-a', 'blade-b'], points, 'word', 1)` | two cut-outs of blades cut along a line of points |
+| `s.draw(place, { h, write }, draw)` | whatever you draw. `draw(x, w, h, u, t)` gets a canvas, its size in pixels, the progress `u` from 0 to 1 (`write: ['word', 1.2]`) and the seconds since the scene began. `live: true` draws it new twelve times a second |
+
+`says: 'teacher'` on any piece tells the captions to leave that word out, because it already hangs on the wall.
+
 ## Light, camera, sound
 
 - `s.light('flash', 'word')` a photographer's flash, `off`, `on`, `dim` with `{ to: 0.6 }`, `day` for days passing, `lamp` with `{ at, to, r }` for one pool of light that travels
-- `s.cam('word', [x, y, zoom, turn], seconds)`: from that word the camera goes there. The first one is `s.cam(0, ...)`. On top of that the camera always pushes in slowly, `push: 0.012` in the scene options makes it slower. So a word that just fits at the start of a long scene is cut at its end
+- `s.cam('word', [x, y, zoom, turn], seconds)`: from that word the camera goes there. The first one is `s.cam(0, ...)`. On top of that the camera always pushes in slowly, `push: 0.012` in the scene options makes it slower. So a word that just fits at the start of a long scene is cut at its end. A fifth number, `[x, y, zoom, turn, focus]`, is the height above the wall that is sharp
 - `s.sfx('gun', 'start', db)`: extra sounds. Prints, letters, tape, tears and stamps already make their own. `node tools/sfx.mjs --demo out.wav` plays all of them
-- `s.cue(s.when('then'), 'hush', 0, { dur: 0.5 })` stops the music for a beat
+- `s.cue(s.when('then'), 'hush', 0, { dur: 0.5 })` stops the music for a beat. With `wind: 1.1` it runs down over that many seconds first, like a machine that loses its drive
 
 ## Scene options
 
 | | |
 |---|---|
 | `next` | how the next scene comes: `whip`, `rip`, `flash`, `cut`, `['slab', null, 'ink']` (one sheet slaps over everything), `['dive', hole]` (through a hole made with `show: 'next'`), `['door', piece]` (something opens) |
+| `next`, made of things | `curtain` (water falls in front of the lens), `tide` (waves rise and sink), `erase` (an eraser rubs the picture out), `['roll', 'skin']` (a barrel rolls over it), `['iris', [x, y], [x, y]]` (closes to a small circle at one place of the frame, opens at another), `flip` (the picture is a card), `['snip', 'blade-a', 'blade-b']` (scissors cut it in two), `slam` (a steel plate drops), `black` (a plain cut without a sound). They are painted over the finished picture, so any scene can follow |
+| `bare: true` | empty or dark on purpose. The check then lists the scene instead of failing it |
 | `tone` | `warm` `amber` `cold` `grey`. One warm scene in a cool film is stronger than any effect |
 | `dark: true` | starts with the light off |
 | `at: 'l15.the#2'` | starts on a word in the middle of a line |
@@ -124,7 +176,12 @@ run `voice` again: all cues move with the words. `voice <piece> --scratch` speak
 | `wallPhotos` | which photos may turn up as scraps |
 | `tones` | `{ "lorz": { "gamma": 2.1, "contrast": 1.06 } }` for a photo that prints too light or too dark |
 | `palette` | `{ "accent": "#b3121b" }` and other colours |
-| `music` | `{ "tune": "cascades", "bpm": 86, "from": 10, "loops": 3 }` or `"none"`. The tunes are in `tools/melodies.mjs` |
-| `captions` `capY` `captionPx` | captions in the tall film |
+| `only` | one colour for the whole film, like `"#2568a0"`. Everything else on the wall turns grey. Goes with `"tone": "grey"`. The captions are not part of the wall: give `palette` a grey `accent` too |
+| `water` | six colours, from deep water to foam |
+| `seaPhotos` `fallsPhotos` | photos of real water that are printed into the strips |
+| `shapes` | `{ "skin": [[0, 0.22], [0.5, 0.25], [1, 0.14]] }`: the outline of a round thing, height from 0 to 1 and radius as a share of the height |
+| `focus` | the height above the wall that is sharp, for every scene |
+| `music` | `{ "tune": "cascades", "bpm": 86, "from": 10, "loops": 3 }` or `"none"`. The tunes are in `tools/melodies.mjs`. `over-the-waves` is played by a small organ, and takes `"parts": [{ "at": 0, "bars": [1, 26] }, { "at": 33.7, "bars": [27, 32] }]` to start again at a moment |
+| `captions` `capY` `captionPx` `captionFont` `strips` | captions in the tall film. `strips` are the three colours of their paper |
 | `maxGap` | how long nothing new may happen, 1.05 s if you say nothing |
 | `allow` | words the check should let through |

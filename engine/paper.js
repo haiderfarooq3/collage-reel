@@ -12,7 +12,7 @@ const cx2 = (c, read) => c.getContext('2d', read ? { willReadFrequently: true } 
 export const rgb = (hex) => { const n = parseInt(String(hex).replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 export const mixHex = (a, b, u) => { const p = rgb(a), q = rgb(b); return '#' + p.map((v, i) => Math.round(lerp(v, q[i], u)).toString(16).padStart(2, '0')).join(''); };
 
-export const PAL = { board: '#191713', cream: '#e9dcc0', news: '#decfae', white: '#f6ecd4', ink: '#1b1713', accent: '#c4211d', accentDark: '#7d1210', tape: '#d8bf7c' };
+export const PAL = { board: '#191713', cream: '#e9dcc0', news: '#decfae', white: '#f6ecd4', ink: '#1b1713', accent: '#c4211d', accentDark: '#7d1210', tape: '#d8bf7c', stain: '96,66,24', edge: '120,98,60', fibre: '90,70,40' };
 
 // ---- paper grain: one tile of fine noise and one of fibres, used on everything
 let GRAIN = null;
@@ -22,14 +22,14 @@ function grainTile() {
   const at = (a, b) => n[((b + S) % S) * S + ((a + S) % S)];
   for (let y = 0; y < S; y++) for (let q = 0; q < S; q++) { const s = (at(q, y) + at(q + 1, y) + at(q, y + 1) + at(q + 1, y + 1)) * 0.3 + at(q, y) * 0.45, v = clamp(232 + s * 30, 0, 255), i = (y * S + q) * 4; d[i] = v; d[i + 1] = v; d[i + 2] = v; d[i + 3] = 255; }
   x.putImageData(im, 0, 0);
-  for (let i = 0; i < 420; i++) { const a = r() * 6.28, l = 6 + r() * 22, px = r() * S, py = r() * S; x.strokeStyle = r() < 0.55 ? `rgba(90,70,40,${0.05 + r() * 0.12})` : `rgba(255,255,255,${0.15 + r() * 0.3})`; x.lineWidth = 0.5 + r() * 0.7; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * l * 0.5 + r() * 5, py + Math.sin(a) * l * 0.5 + r() * 5, px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); }
+  for (let i = 0; i < 420; i++) { const a = r() * 6.28, l = 6 + r() * 22, px = r() * S, py = r() * S; x.strokeStyle = r() < 0.55 ? `rgba(${PAL.fibre},${0.05 + r() * 0.12})` : `rgba(255,255,255,${0.15 + r() * 0.3})`; x.lineWidth = 0.5 + r() * 0.7; x.beginPath(); x.moveTo(px, py); x.quadraticCurveTo(px + Math.cos(a) * l * 0.5 + r() * 5, py + Math.sin(a) * l * 0.5 + r() * 5, px + Math.cos(a) * l, py + Math.sin(a) * l); x.stroke(); }
   return (GRAIN = c);
 }
 export function grain(x, w, h, amount = 0.8, seed = 1) { const r = rng(seed), p = x.createPattern(grainTile(), 'repeat'); x.save(); x.globalCompositeOperation = 'multiply'; x.globalAlpha = amount; x.translate(-r() * 512, -r() * 512); x.fillStyle = p; x.fillRect(0, 0, w + 512, h + 512); x.restore(); }
 // folds, stains and wear, so big sheets are never flat
 export function wear(x, w, h, seed, { folds = 1, stains = 2, dark = 0.16 } = {}) {
   const r = rng(seed + ':wear'); x.save();
-  for (let i = 0; i < stains; i++) { const px = r() * w, py = r() * h, R = Math.max(w, h) * r.range(0.25, 0.6), g = x.createRadialGradient(px, py, 0, px, py, R), a = dark * r.range(0.4, 1); g.addColorStop(0, `rgba(96,66,24,${a})`); g.addColorStop(1, 'rgba(96,66,24,0)'); x.globalCompositeOperation = 'multiply'; x.fillStyle = g; x.fillRect(0, 0, w, h); }
+  for (let i = 0; i < stains; i++) { const px = r() * w, py = r() * h, R = Math.max(w, h) * r.range(0.25, 0.6), g = x.createRadialGradient(px, py, 0, px, py, R), a = dark * r.range(0.4, 1); g.addColorStop(0, `rgba(${PAL.stain},${a})`); g.addColorStop(1, `rgba(${PAL.stain},0)`); x.globalCompositeOperation = 'multiply'; x.fillStyle = g; x.fillRect(0, 0, w, h); }
   for (let i = 0; i < folds; i++) { const v = r() < 0.5, p = r.range(0.2, 0.8) * (v ? w : h), wd = r.range(8, 22), k = r.range(-0.03, 0.03); x.save(); x.globalCompositeOperation = 'source-over'; if (v) { x.translate(p, 0); x.transform(1, 0, k, 1, 0, 0); } else { x.translate(0, p); x.transform(1, k, 0, 1, 0, 0); x.rotate(-Math.PI / 2); x.scale(-1, 1); } const L = (v ? h : w) * 1.2, g = x.createLinearGradient(-wd, 0, wd, 0); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(0.46, 'rgba(40,28,10,0.16)'); g.addColorStop(0.5, 'rgba(255,248,226,0.4)'); g.addColorStop(0.56, 'rgba(255,248,226,0.12)'); g.addColorStop(1, 'rgba(255,248,226,0)'); x.fillStyle = g; x.fillRect(-wd, -L * 0.1, wd * 2, L); x.restore(); }
   x.restore();
 }
@@ -71,7 +71,7 @@ export function tear(content, { pad = 40, sides = null, amp = 9, white = 11, see
   const w = content.width, h = content.height, c = mk(w + pad * 2, h + pad * 2), x = cx2(c), S = (shape ?? rect(amp * 0.9, amp * 0.9, w - amp * 1.8, h - amp * 1.8)).map(([a, b]) => [a + pad, b + pad]), E = walk(S, sides, { amp, white, seed }), torn = !sides || sides.includes('torn');
   const H = holes.map((q, i) => walk(q.map(([a, b]) => [a + pad, b + pad]).reverse(), null, { amp: amp * 0.8, white: white * 1.15, seed: `${seed}:hole${i}` }));
   // the white core of the paper
-  x.save(); x.beginPath(); trace(x, E.outer); for (const q of H) trace(x, q.inner.map((p, i) => [q.outer[i][0], q.outer[i][1]])); x.clip('evenodd'); x.fillStyle = rim; x.fillRect(0, 0, c.width, c.height); grain(x, c.width, c.height, 1, seed + 'rim'); x.globalCompositeOperation = 'multiply'; x.strokeStyle = 'rgba(120,98,60,0.32)'; x.lineWidth = 2.2; for (const P of [E.inner, ...H.map((q) => q.inner)]) { x.beginPath(); trace(x, P); x.stroke(); } x.restore();
+  x.save(); x.beginPath(); trace(x, E.outer); for (const q of H) trace(x, q.inner.map((p, i) => [q.outer[i][0], q.outer[i][1]])); x.clip('evenodd'); x.fillStyle = rim; x.fillRect(0, 0, c.width, c.height); grain(x, c.width, c.height, 1, seed + 'rim'); x.globalCompositeOperation = 'multiply'; x.strokeStyle = `rgba(${PAL.edge},0.32)`; x.lineWidth = 2.2; for (const P of [E.inner, ...H.map((q) => q.inner)]) { x.beginPath(); trace(x, P); x.stroke(); } x.restore();
   // the printed face, set back from the tear
   const f = mk(c.width, c.height), y = cx2(f); y.drawImage(content, pad, pad); y.globalCompositeOperation = 'destination-in'; y.beginPath(); trace(y, E.inner); for (const q of H) trace(y, holeInner(q)); y.fill('evenodd');
   x.save(); x.shadowColor = 'rgba(40,26,8,0.5)'; x.shadowBlur = 2; x.shadowOffsetY = 0.6; x.drawImage(f, 0, 0); x.restore();

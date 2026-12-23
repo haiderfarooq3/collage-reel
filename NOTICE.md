@@ -21,14 +21,14 @@ animate skill by cth9191 (https://github.com/cth9191/animate), Copyright (c) 202
 
 Every licence file sits next to the fonts.
 
-- SIL Open Font License 1.1: Abril Fatface, Alfa Slab One, Anton, Bevan, Bowlby One, Limelight, Old Standard TT, Oswald,
-  UnifrakturCook
+- SIL Open Font License 1.1: Abril Fatface, Alfa Slab One, Anton, Bevan, Bowlby One, Cabin Sketch, La Belle Aurore,
+  Limelight, Old Standard TT, Oswald, Petit Formal Script, Sancreek, UnifrakturCook
 - Apache License 2.0: Permanent Marker, Special Elite, Ultra
 
 ## Sound and music
 
-Every sound is made in code. There are no samples and no recordings. The piano tunes are in `tools/melodies.mjs`, written
-out note by note from compositions that are in the public domain, with composer and year next to each.
+Every sound is made in code. There are no samples and no recordings. The tunes, for a piano or a small organ,
+are in `tools/melodies.mjs`, written out note by note from compositions that are in the public domain, with composer and year next to each.
 
 ## Pictures in the example
 

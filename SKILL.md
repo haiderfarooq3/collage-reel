@@ -81,12 +81,17 @@ the light going out for one word. The hand arrives, waits 0.4 seconds so that ev
 
 **Colour.** The wall is cream, black, kraft and newsprint. Keep one full-colour thing for the whole film (the apple) and one
 red surprise (the car behind the torn photo). If red is everywhere, neither works. One warm scene among cool ones does more
-than any effect.
+than any effect. The other way around works too: a grey film where only one thing has a colour (`only` in piece.json), like the
+water in a film about Niagara Falls.
+
+**The next film looks different.** Other papers, other letters, other scene changes, another tune. Take them from the story:
+a teacher gets a blackboard, a river gets water, a barrel really rolls.
 
 **Ransom words.** Five to nine in a minute, always the key word of the line: CAR, 4TH, NO, BANNED. Captions leave out words
 that already hang on the wall.
 
-**Scene changes.** `whip`, `rip`, `dive`, `slab` and `flash`, and never the same one twice in a row.
+**Scene changes.** `whip`, `rip`, `dive`, `slab` and `flash`, or one made of things (an eraser, scissors, a wave, a barrel that
+rolls over the picture). Take the one that belongs to the next scene, and never the same one twice in a row.
 
 **Light and quiet.** Stop the music for half a second before the turn. Turn the light off for the darkest word.
 
