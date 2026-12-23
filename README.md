@@ -16,6 +16,8 @@ You tell Claude the story. The skill helps it to
 
 Everything runs on your computer. No accounts, no API keys, nothing to pay.
 
+Write-up, with the whole 60-second film: https://haiderfarooq.dev/blog/collage-reel-paper-collage-films-in-code
+
 ## Try it
 
 After the setup below:
