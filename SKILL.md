@@ -42,7 +42,7 @@ everything `story.js` can do. Read it before you write a story. `docs/assets.md`
    anything. Where sources disagree, say only what they share, or say "the story goes".
 3. **Find the pictures.** For every line: what does the viewer see? Prefer the real photo of the real thing. Then cut out
    the people. 25 to 35 pictures for a minute.
-4. **Record.** `CR voice`. Listen to it once. Names are the usual problem: give the line a `say` with the name spelled the
+4. **Record.** `CR voice` (see "The voice" below). Listen to it once. Names are the usual problem: give the line a `say` with the name spelled the
    way it sounds. The captions keep `text`.
 5. **Build the wall**, scene by scene, 3 to 6 seconds each. Cue every piece on a word.
 6. **Look.** `CR sheet` in both formats, every half second, at the size of a phone. Fix what you see. Do it again. The
@@ -135,10 +135,16 @@ npx playwright install chromium
 node bin/collage-reel.mjs doctor
 ```
 
-`doctor` tells you what is still missing. The README has the whole list for Windows and Mac. The voice and the word times
+`CR voice --setup` installs the narrator once. `doctor` tells you what is still missing. The README has the whole list for Windows and Mac. The voice and the word times
 run on your own computer. No keys, no accounts.
 
 Rendering a minute takes about two minutes per format. Do one render at a time.
+
+## The voice
+
+- **The narrator** is Phonon, a small voice model that runs on the CPU and reads English only. The default here is `Preston` at speed 1.15: low and steady, like a documentary, so the pictures do the talking. Others: `Miles` (drops low and comes back up: stories, twists, how things work), `Juniper` (a warm woman's voice: gentle and personal stories), `Sterling` (a showman: old newsreels, ads), `Micah` (bright and quick: light, funny videos). Pick one with `--voice`, or put `"voice": "Juniper"` at the top of `voice/script.json`; a line can have its own `"voice"` and `"speed"`.
+- **One line again:** `--only id1` keeps the voice of the lines around it, and `--seed 2` gives another reading. Put `"seed": 2` on that line in `voice/script.json` to keep that reading when the whole script is read again.
+- **Kokoro** still reads when a script or `--voice` names a Kokoro voice (`am_michael`, `af_heart`, `bm_george` ...), with `--engine kokoro`, when a line isn't in English (Kokoro then reads it with English sounds), and when Phonon isn't installed.
 
 ## Leave out
 

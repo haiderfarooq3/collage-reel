@@ -158,11 +158,11 @@ size. What a station leaves out stays as it was. The last word says how the piec
 ## voice/script.json
 
 ```json
-{ "voice": "am_michael", "speed": 1.05, "lead": 0.3, "tail": 1.1,
+{ "voice": "Preston", "speed": 1.15, "lead": 0.3, "tail": 1.1,
   "lines": [ { "id": "l01", "text": "What the captions show.", "say": "The same, spelled the way a name sounds.", "after": 0.3 } ] }
 ```
 
-`after` is the pause behind the line. A line can have its own `voice` and `speed`, and `file` for your own recording
+`voice` is a Phonon voice (English only) or a Kokoro one, see "The voice" in SKILL.md. `after` is the pause behind the line. A line can have its own `voice` and `speed`, and `file` for your own recording
 (`"file": "me-01.wav"` in the `voice` folder, any name but the id of the line). After every change
 run `voice` again: all cues move with the words. `voice <piece> --scratch` speaks with the voice of the computer, to try things out.
 

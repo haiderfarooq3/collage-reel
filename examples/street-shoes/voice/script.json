@@ -1,8 +1,9 @@
 {
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "Preston",
+ "speed": 1.15,
  "lead": 0.3,
  "tail": 1.1,
+ "engine": "phonon",
  "lines": [
   {
    "id": "l01",

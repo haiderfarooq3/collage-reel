@@ -42,24 +42,31 @@ npm install
 npx playwright install chromium
 ```
 
-**Python part** (cutting out people, the voice)
+**Python part** (cutting out people)
 
 Mac and Linux:
 
 ```
 python3 -m venv ~/.cache/collage-reel/venv
-~/.cache/collage-reel/venv/bin/pip install pillow numpy onnxruntime kokoro-onnx soundfile
+~/.cache/collage-reel/venv/bin/pip install pillow numpy onnxruntime
 ```
 
 Windows (PowerShell):
 
 ```
 python -m venv "$HOME\.cache\collage-reel\venv"
-& "$HOME\.cache\collage-reel\venv\Scripts\pip" install pillow numpy onnxruntime kokoro-onnx soundfile
+& "$HOME\.cache\collage-reel\venv\Scripts\pip" install pillow numpy onnxruntime
 ```
 
-**Voice** (Kokoro): put [kokoro-v1.0.onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx)
-(326 MB) into `~/.cache/kokoro/models` and [voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin)
+**Voice** (Phonon): this installs the narrator once, free, about 100 MB with its model. It needs Python 3.9 or newer.
+
+```
+node bin/collage-reel.mjs voice --setup
+```
+
+Optional, for the older Kokoro voices and lines that aren't in English: `pip install kokoro-onnx soundfile` in the same venv, and
+[kokoro-v1.0.onnx](https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx) (326 MB)
+into `~/.cache/kokoro/models` and [voices-v1.0.bin](https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin)
 (28 MB) into `~/.cache/kokoro/voices`.
 
 **Word times** (whisper.cpp): put [ggml-base.en.bin](https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-base.en.bin)
@@ -74,6 +81,18 @@ node bin/collage-reel.mjs doctor
 ```
 
 The first time you cut out a person, it downloads one more model (45 MB).
+
+## The voice
+
+The narrator is [Phonon](https://huggingface.co/gradium/phonon-31m-en), a small open voice model that runs on your own CPU. It reads English only. The model and its voices are Apache 2.0, so you can use them in paid work too.
+
+- `Miles`: drops low and comes back up. For stories, twists, how things work
+- `Preston` (the default here): low, steady, clear. For facts, numbers, news, documentary
+- `Juniper`: a warm woman's voice. For gentle and personal stories
+- `Sterling`: a showman. For old newsreels, ads
+- `Micah`: bright and quick. For light, funny videos
+
+Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voice/script.json`. The older Kokoro voices still work: name one (`--voice am_michael`) or add `--engine kokoro`. A script that already names a Kokoro voice keeps it. A line that isn't in English goes to Kokoro too, which reads it with English sounds.
 
 ## What is in here
 
