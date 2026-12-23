@@ -31,7 +31,7 @@ make a film about ..."*
 
 ## Set up
 
-You need [Node](https://nodejs.org) 18 or newer, [ffmpeg](https://ffmpeg.org) and Python 3.10 to 3.13.
+You need [Node](https://nodejs.org) 20 or newer, [ffmpeg](https://ffmpeg.org) and Python 3.10 to 3.13.
 
 ```
 git clone https://github.com/haiderfarooq3/collage-reel ~/.claude/skills/collage-reel

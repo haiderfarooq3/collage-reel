@@ -19,7 +19,7 @@ real camera, so close paper is blurred, far paper is not, and every sheet throws
 ```
 CR doctor                        what is missing, and the line that installs it
 CR new <piece>                   copy the example to start from
-CR find find "marathon runner"   search free picture archives. Then: CR find get 3 --as runner --piece <piece>
+CR find "marathon runner"        search free picture archives. Then: CR find get 3 --as runner --piece <piece>
 CR cut photo.jpg out.png --box   cut a person or a thing out of a photo (docs/assets.md)
 CR voice <piece>                 speaks voice/script.json and times every word
 CR sheet <piece> out.jpg         a frame every half second, in order. This is how you look at your work
@@ -120,7 +120,7 @@ It cannot see these, so look yourself, in the sheet and once in the finished fil
 
 ## Set up
 
-Node 18 or newer, ffmpeg and Python 3.10 to 3.13. Then:
+Node 20 or newer, ffmpeg and Python 3.10 to 3.13. Then:
 
 ```
 git clone https://github.com/haiderfarooq3/collage-reel ~/.claude/skills/collage-reel

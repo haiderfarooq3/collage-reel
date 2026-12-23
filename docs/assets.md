@@ -1,13 +1,15 @@
 # Pictures: find them, credit them, cut them out
 
-Two small tools. `find.mjs` looks through free picture archives and writes the credits for you. `cut.py` cuts a person or a thing out of a photo on your own computer. No accounts, no keys, no cost.
+Two small tools. `find` looks through free picture archives and writes the credits for you. `cut` cuts a person or a thing out of a photo on your own computer. No accounts, no keys, no cost.
+
+`CR` stands for `node <skill>/bin/collage-reel.mjs`.
 
 ## 1. Find
 
 ```
-node tools/find.mjs find "marathon runner" --from commons,met --year 1900-1910 --n 24
-node tools/find.mjs get 3 --as runner --piece pieces/my-story
-node tools/find.mjs credits --piece pieces/my-story
+CR find "marathon runner" --from commons,met --year 1900-1910 --n 24
+CR find get 3 --as runner --piece my-story
+CR find credits --piece my-story
 ```
 
 `find` searches Wikimedia Commons, the Library of Congress, the Met, the Art Institute of Chicago, the Cleveland Museum of Art and the Wellcome Collection (`--from commons,loc,met,aic,cleveland,wellcome`). It prints a numbered list and makes one contact sheet, so you can look at everything at once.
@@ -36,7 +38,7 @@ A free picture can still be the wrong one. Open the page of every photo and chec
 
 ## 4. Credit
 
-You don't have to credit public domain pictures. Do it anyway: people trust you more, and you can find the picture again. `node tools/find.mjs credits` prints one line for each picture. Put them in the video description.
+You don't have to credit public domain pictures. Do it anyway: people trust you more, and you can find the picture again. `CR find credits` prints one line for each picture. Put them in the video description.
 
 ## 5. Better not
 
@@ -49,18 +51,10 @@ You don't have to credit public domain pictures. Do it anyway: people trust you 
 
 ## 6. Cut out
 
-You need Python 3.10 or newer. Set it up once:
+The README sets up Python for this. The first cut downloads the model (45 MB) into your cache folder and checks it. It is MobileSAM, free for commercial use as well (code Apache-2.0, weights MIT).
 
 ```
-python -m venv .venv
-.venv/Scripts/python -m pip install onnxruntime numpy pillow      (Windows)
-.venv/bin/python -m pip install onnxruntime numpy pillow          (Mac, Linux)
-```
-
-The first cut downloads the model (45 MB) into your cache folder and checks it. It is MobileSAM, free for commercial use as well (code Apache-2.0, weights MIT).
-
-```
-python tools/cut.py assets/photos/start.jpg assets/cut/runner.png --box 820,400,300,760
+CR cut assets/photos/start.jpg assets/cut/runner.png --box 820,400,300,760
 ```
 
 `--box x,y,w,h` is the part of the photo to look at, in pixels. Draw it close around the figure. If the model picks the wrong thing:
@@ -89,7 +83,7 @@ Or let the model work and only correct it:
 
 `within` is a lasso it has to stay inside, `add` fills in a part it missed, `remove` cuts a part away.
 
-**Many cuts at once.** Put them in `assets/cuts.json` and run `python tools/cut.py --jobs assets/cuts.json`. With `--only runner,car` it does just those.
+**Many cuts at once.** Put them in `assets/cuts.json` and run `CR cut --jobs assets/cuts.json`. With `--only runner,car` it does just those.
 
 ```
 [{ "id": "runner", "photo": "start", "box": [820,400,300,760], "off": [[1100,700]] }]
