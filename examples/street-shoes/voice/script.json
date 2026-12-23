@@ -1,0 +1,27 @@
+{
+ "voice": "am_michael",
+ "speed": 1.05,
+ "lead": 0.3,
+ "tail": 1.1,
+ "lines": [
+  {
+   "id": "l01",
+   "text": "This man ran the Olympic marathon in street shoes.",
+   "after": 0.3,
+   "file": "l01.wav"
+  },
+  {
+   "id": "l02",
+   "text": "St. Louis, 1904. More than thirty men start. Fourteen finish.",
+   "after": 0.3,
+   "file": "l02.wav"
+  },
+  {
+   "id": "l03",
+   "text": "Félix Carvajal, once a mailman in Cuba, comes fourth.",
+   "say": "Feelix Carva-hahl, once a mailman in Cuba, comes fourth.",
+   "after": 0,
+   "file": "l03.wav"
+  }
+ ]
+}

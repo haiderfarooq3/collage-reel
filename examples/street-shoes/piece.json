@@ -1,0 +1,7 @@
+{ "name": "street-shoes", "title": "Fourth, in street shoes", "seed": 4, "fps": 24,
+  "masthead": "The Morning Paste", "dateline": "ST. LOUIS, AUGUST 31, 1904",
+  "headlines": ["HOT DAY|AT THE FAIR", "ALL EYES|ON THE STADIUM", "HEAT AND DUST|ON EVERY HILL", "MILES OF|COUNTRY ROAD", "RUNNERS READY|FOR THE ROAD"],
+  "keys": ["shoes", "carvajal", "fourth"],
+  "wallPhotos": ["fair-cascades", "map-course"],
+  "tones": { "carvajal": { "gamma": 1.8 } },
+  "music": { "tune": "cascades", "bpm": 86.7, "from": 10, "loops": 1 } }

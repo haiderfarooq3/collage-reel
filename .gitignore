@@ -8,3 +8,4 @@ frames/
 /examples/*/voice.json.bak
 .DS_Store
 local.json
+__pycache__/

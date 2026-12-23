@@ -1,0 +1,77 @@
+[
+ {
+  "id": "start-line",
+  "title": "1904 Olympics- Runners lined up at start of Marathon Race, receiving instructions immediately prior to start",
+  "author": "Nathan Lazarnick",
+  "year": 1904,
+  "source": "Missouri History Museum, via Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:1904_Olympics-_Runners_lined_up_at_start_of_Marathon_Race,_receiving_instructions_immediately_prior_to_start.jpg",
+  "licence": "Public domain",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/File:1904_Olympics-_Runners_lined_up_at_start_of_Marathon_Race,_receiving_instructions_immediately_prior_to_start.jpg#Licensing",
+  "note": "the runners lined up before the start: 3 Carvajal, 20 Hicks, 31 Lorz",
+  "cuts": [
+   "carvajal"
+  ]
+ },
+ {
+  "id": "carvajal",
+  "title": "Olympic Games- Felix Carbajal de Soto of Cuba, fourth place finalist in 1904 Olympic Marathon Race, running in street shoes and street clothes",
+  "author": "Unknown",
+  "year": 1904,
+  "source": "Missouri History Museum, via Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Olympic_Games-_Felix_Carbajal_de_Soto_of_Cuba,_fourth_place_finalist_in_1904_Olympic_Marathon_Race,_running_in_street_shoes_and_street_clothes.jpg",
+  "licence": "Public domain",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/File:Olympic_Games-_Felix_Carbajal_de_Soto_of_Cuba,_fourth_place_finalist_in_1904_Olympic_Marathon_Race,_running_in_street_shoes_and_street_clothes.jpg#Licensing",
+  "note": "Carvajal (3) in street shoes and cut-off trousers",
+  "cuts": [
+   "carvajal-run"
+  ]
+ },
+ {
+  "id": "map-course",
+  "title": "Map of the Olympic Marathon of 1904",
+  "author": "St. Louis Post-Dispatch",
+  "year": 1904,
+  "source": "St. Louis Post-Dispatch, 30 August 1904, via Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Map_of_the_Olympic_Marathon_of_1904.jpg",
+  "licence": "Public domain",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/File:Map_of_the_Olympic_Marathon_of_1904.jpg#Licensing",
+  "note": "map of the course, printed on race day"
+ },
+ {
+  "id": "fair-cascades",
+  "title": "View of Festival Hall and the Cascades at the 1904 World's Fair",
+  "author": "Unknown",
+  "year": 1904,
+  "source": "Missouri History Museum, via Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:View_of_Festival_Hall_and_the_Cascades_at_the_1904_World%27s_Fair.jpg",
+  "licence": "Public domain",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/File:View_of_Festival_Hall_and_the_Cascades_at_the_1904_World%27s_Fair.jpg#Licensing",
+  "note": "Festival Hall and the Cascades, the fair the race belonged to"
+ },
+ {
+  "id": "hand-down",
+  "title": "Hand with base",
+  "author": "Auguste Rodin",
+  "year": 1890,
+  "source": "The Metropolitan Museum of Art, Open Access",
+  "url": "https://www.metmuseum.org/art/collection/search/204712",
+  "licence": "CC0",
+  "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "note": "plaster hand reaching down",
+  "cuts": [
+   "hand-down"
+  ]
+ },
+ {
+  "id": "group",
+  "title": "Group of runners in the 1904 Olympic Marathon Race. Greek competitors and Felix Carbajal de Soto of Cuba (-3)",
+  "author": "Jessie Tarbox Beals",
+  "year": 1904,
+  "source": "Missouri History Museum, via Wikimedia Commons",
+  "url": "https://commons.wikimedia.org/wiki/File:Group_of_runners_in_the_1904_Olympic_Marathon_Race._Greek_competitors_and_Felix_Carbajal_de_Soto_of_Cuba_(-3).jpg",
+  "licence": "Public domain",
+  "licenceUrl": "https://commons.wikimedia.org/wiki/File:Group_of_runners_in_the_1904_Olympic_Marathon_Race._Greek_competitors_and_Felix_Carbajal_de_Soto_of_Cuba_(-3).jpg#Licensing",
+  "note": "runners before the race: Carvajal (3) and Greek runners"
+ }
+]

@@ -64,7 +64,7 @@ function freeCommons(m) {
   const short = plain(m.LicenseShortName?.value), code = plain(m.License?.value).toLowerCase();
   if (/^cc0/i.test(short) || /^cc-?0/.test(code)) return { licence: 'CC0', licenceUrl: 'https://creativecommons.org/publicdomain/zero/1.0/' };
   if (/^no restrictions$/i.test(short)) return { licence: 'No known copyright restrictions', licenceUrl: plain(m.LicenseUrl?.value) || 'https://www.flickr.com/commons/usage/' };
-  if (/^public domain$/i.test(short) || /^pd(\b|-|$)/.test(code)) return { licence: 'Public domain', licenceUrl: plain(m.LicenseUrl?.value) };
+  if (/^public domain$/i.test(short) || /^pd(\b|-|$)/.test(code)) return { licence: 'Public domain', licenceUrl: plain(m.LicenseUrl?.value) }; // the reason stands on the file's own page
   return null;
 }
 
@@ -110,12 +110,19 @@ const archives = {
   },
 };
 
+// "Unknown author Unknown author" and "Museum URL: http://... Gallery: http://..." come out of Commons like that
+const who = (s) => (s === '' || /^(unknown( author)?\s*)+$/i.test(s) ? 'Unknown' : s);
+function from(s) {
+  const gave = s.match(/contributed to Wikimedia Commons by (.+?) as part of/); if (gave) return gave[1] + ', via Wikimedia Commons';
+  const site = s.match(/https?:\/\/(?:www\.)?([^/\s]+)/), t = s.replace(/\b(URL|Gallery|Image download|Original url)\s*:\s*(?=https?:)/gi, ' ').replace(/https?:\/\/\S+/g, ' ').replace(/\[\d*\]/g, ' ').replace(/\s+/g, ' ').replace(/[\s:,;-]+$/, '').trim();
+  return cut(t || (site ? site[1] : ''), 160) + (t || site ? ', via Wikimedia Commons' : 'Wikimedia Commons');
+}
 function commonsItem(p) {
   const i = p.imageinfo?.[0]; if (!i || !/commons\.wikimedia\.org/.test(i.descriptionurl || '')) return null; // files kept on one Wikipedia are often not free
   for (const k of ['url', 'thumburl']) if (i[k]) i[k] = i[k].split('?')[0];
   const m = i.extmetadata || {}, free = freeCommons(m); if (!free) return null;
-  const name = p.title.replace(/^File:/, ''), date = plain(m.DateTimeOriginal?.value) || plain(m.DateTime?.value);
-  return { id: 'commons:' + name, title: cut(plain(m.ObjectName?.value) || name.replace(/\.\w+$/, ''), 200), author: cut(plain(m.Artist?.value) || 'Unknown', 160), year: yearOf(date) ?? yearOf(name), date, source: cut(plain(m.Credit?.value) || 'Wikimedia Commons', 160) + ' (via Wikimedia Commons)', url: i.descriptionurl, ...free, width: i.width, height: i.height, thumb: i.thumburl || i.url, scan: i.url, bytes: i.size, about: cut(plain(m.ImageDescription?.value), 300) };
+  const name = p.title.replace(/^File:/, ''), date = plain(m.DateTimeOriginal?.value); // the other date field is only the day of the upload
+  return { id: 'commons:' + name, title: cut(plain(m.ObjectName?.value) || name.replace(/\.\w+$/, ''), 200), author: cut(who(plain(m.Artist?.value)), 160), year: yearOf(date) ?? yearOf(name), date, source: from(plain(m.Credit?.value)), url: i.descriptionurl, ...free, licenceUrl: free.licenceUrl || i.descriptionurl + '#Licensing', width: i.width, height: i.height, thumb: i.thumburl || i.url, scan: i.url, bytes: i.size, about: cut(plain(m.ImageDescription?.value), 300) };
 }
 
 async function locItem(idUrl) {

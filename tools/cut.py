@@ -275,21 +275,22 @@ def draw(polys, shape, at):
 
 
 def read_poly(p):
-    """A list of points = cut along this line. {"add": [...], "remove": [...]} = correct the model's cut."""
+    """A list of points = cut along this line, no model. {"within": .., "add": .., "remove": ..} = help the model:
+    a lasso it must stay inside, parts it missed, parts it should drop."""
     d = json.loads(Path(p).read_text(encoding="utf-8")) if isinstance(p, (str, Path)) else p
     many = lambda v: [] if not v else ([v] if isinstance(v[0][0], (int, float)) else v)
     if isinstance(d, list):
-        return many(d), [], []
-    return many(d.get("cut")), many(d.get("add")), many(d.get("remove"))
+        return many(d), [], [], []
+    return tuple(many(d.get(k)) for k in ("cut", "within", "add", "remove"))
 
 
 # ------------------------------------------------------------------ one cut
 def cut(photo, out, get_model, box=None, on=(), off=(), poly=None, keep=1, holes=0.01, edge=1.0, fine=True, long=LONG, preview=None):
     im = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
     W, H = im.size
-    line, add, remove = read_poly(poly) if poly else ([], [], [])
-    if line and not box:
-        xs, ys = [x for p in line for x, _ in p], [y for p in line for _, y in p]
+    line, within, add, remove = read_poly(poly) if poly else ([], [], [], [])
+    if (line or within) and not box:
+        xs, ys = [x for p in line + within for x, _ in p], [y for p in line + within for _, y in p]
         box = [min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)]
     x, y, w, h = box or [0, 0, W, H]
     pad = 0.12 * max(w, h) if box else 0
@@ -312,8 +313,9 @@ def cut(photo, out, get_model, box=None, on=(), off=(), poly=None, keep=1, holes
             if good2 >= good:
                 low, score, good = low2, score2, good2
         logit = m.full(low)
-        if fine:
-            logit = closer(m, rgb, logit, off)
+        if fine:  # the second look may move the edge, but not punch holes in the middle or jump to a neighbour
+            near = blur(logit > 0, max(3, round(18 * unit)))
+            logit = np.where(near > 0.985, np.maximum(logit, 4), np.where(near < 0.015, np.minimum(logit, -4), closer(m, rgb, logit, off)))
         # inside is solid, outside is empty, and only in a thin band along the edge does the photo decide
         r = max(2, round(4 * unit))
         solid = (logit > 0).astype(np.float32)
@@ -321,6 +323,8 @@ def cut(photo, out, get_model, box=None, on=(), off=(), poly=None, keep=1, holes
         near = blur(solid, r)
         band = np.clip(np.minimum(near, 1 - near) * 12, 0, 1)
         alpha = solid * (1 - band) + snapped * band
+    if within:
+        alpha = np.minimum(alpha, blur(draw(within, rgb.shape[:2], (x0, y0)), max(1, round(unit))))
     if add:
         alpha = np.maximum(alpha, blur(draw(add, rgb.shape[:2], (x0, y0)), max(1, round(unit))))
     if remove:
