@@ -246,10 +246,11 @@ async function cmdGet() {
   if (/^\d+$/.test(key)) { const last = JSON.parse(fs.readFileSync(path.join(FIND, 'last.json'), 'utf8')); it = JSON.parse(fs.readFileSync(path.join(last.dir, 'list.json'), 'utf8')).find((x) => x.n === Number(key)); if (!it) throw new Error(`no number ${key} in the last search ("${last.words}")`); }
   else it = await byId(key);
   const as = opt.as ? slug(String(opt.as)) : slug(it.title), raw = path.join(FIND, 'raw-' + process.pid);
-  // very big files on Commons: ask for their own 3840 px copy instead of the original
-  let from = it.scan; if (it.id.startsWith('commons:') && (it.bytes > 12e6 || /\.tiff?$/i.test(it.scan)) && Math.max(it.width, it.height) > 3840) { const d = await wiki({ titles: 'File:' + it.id.slice(8), iiurlwidth: '3840' }); from = (Object.values(d.query.pages)[0].imageinfo[0].thumburl || from).split('?')[0]; }
-  fs.mkdirSync(FIND, { recursive: true }); fs.writeFileSync(raw, await ask(from, { json: false }));
-  const { out, size } = saveScan(raw, as);
+  // very big files on Commons: take their own 3840 px copy instead of the original. Some TIFFs ffmpeg can't read at all: then
+  // take the JPEG that Commons makes of them. It only comes in fixed widths
+  const smaller = async () => { const d = await wiki({ titles: 'File:' + it.id.slice(8), iiurlwidth: String([3840, 1920, 1280, 960].find((w) => w <= it.width) ?? 500) }); return (Object.values(d.query.pages)[0].imageinfo[0].thumburl || it.scan).split('?')[0]; };
+  const commons = it.id.startsWith('commons:'), big = (it.bytes > 12e6 || /\.tiff?$/i.test(it.scan)) && Math.max(it.width, it.height) > 3840, fetchTo = async (from) => { fs.mkdirSync(FIND, { recursive: true }); fs.writeFileSync(raw, await ask(from, { json: false })); return saveScan(raw, as); };
+  const from = commons && big ? await smaller() : it.scan, { out, size } = await fetchTo(from).catch(async (e) => { const alt = commons ? await smaller() : from; if (alt === from) throw e; return fetchTo(alt); });
   if (opt['keep-scan']) { const big = path.join(pieceDir(), 'assets', 'scans', as + '.jpg'); fs.mkdirSync(path.dirname(big), { recursive: true }); ff(['-i', raw, '-frames:v', '1', '-q:v', '2', big]); }
   fs.rmSync(raw, { force: true });
   addCredit({ id: as, file: `assets/photos/${as}.jpg`, title: it.title, author: it.author, year: it.year, source: it.source, url: it.url, licence: it.licence, licenceUrl: it.licenceUrl || '', note: typeof opt.note === 'string' ? opt.note : '' });
