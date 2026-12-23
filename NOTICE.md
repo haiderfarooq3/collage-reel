@@ -10,7 +10,7 @@ animate skill by cth9191 (https://github.com/cth9191/animate), Copyright (c) 202
 |---|---|---|
 | three.js | MIT | draws the wall, installed by `npm install` |
 | Playwright | Apache-2.0 | runs Chromium without a window, installed by `npm install` |
-| Phonon: phonon-31m-en and its voices by Gradium (https://huggingface.co/gradium/phonon-31m-en) | Apache-2.0, the ptts package MIT or Apache-2.0 (https://github.com/gradium-ai/xn-ptts) | the voice. Only this English 31m model: Gradium's other sizes are CC BY-NC |
+| Phonon: phonon-31m-en and its voices by Gradium (https://huggingface.co/gradium/phonon-31m-en, https://huggingface.co/gradium/phonon-voices) | Apache-2.0, the ptts package MIT or Apache-2.0 (https://github.com/gradium-ai/xn-ptts) | the voice. Only this English 31m model: Gradium's other sizes are CC BY-NC |
 | Kokoro (kokoro-onnx, Kokoro-82M) | MIT, weights Apache-2.0 | the older voices, optional |
 | whisper.cpp | MIT | the time of every word |
 | MobileSAM | code Apache-2.0, weights MIT | cutting people out of photos, downloaded on the first cut |
