@@ -1,0 +1,9 @@
+{
+  "name": "collage-reel",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "bin": { "collage-reel": "bin/collage-reel.mjs" },
+  "dependencies": { "playwright": "^1.49.0", "three": "^0.170.0" }
+}

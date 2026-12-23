@@ -1,0 +1,10 @@
+node_modules/
+renders/
+frames/
+*.mp4
+*.wav
+*.onnx
+*.bin
+/examples/*/voice.json.bak
+.DS_Store
+local.json
