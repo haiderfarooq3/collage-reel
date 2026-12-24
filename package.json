@@ -5,5 +5,5 @@
   "type": "module",
   "license": "MIT",
   "bin": { "collage-reel": "bin/collage-reel.mjs" },
-  "dependencies": { "playwright": "^1.49.0", "three": "^0.170.0" }
+  "dependencies": { "playwright": "1.61.1", "three": "0.171.0" }
 }
