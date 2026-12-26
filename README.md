@@ -107,3 +107,5 @@ Pick one with `--voice Preston`, or put `"voice": "Preston"` at the top of `voic
 
 The code is MIT. The pictures in the example are in the public domain or CC0, the fonts are free (OFL and Apache). The
 licences are listed in [NOTICE.md](NOTICE.md).
+
+Want one made for your product or channel instead? [Pick a style and say what it's for](https://haiderfarooq.dev/content?style=collage-reel#start).
